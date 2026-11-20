@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Aethelgard — RPG 16-bit</title>
+<meta name="description" content="Aethelgard: RPG 16-bit em pixel art com combate por turnos e reversão temporal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #05090d; color: #9fb8c4; font-family: "Jersey 10", "Courier New", monospace; overflow: hidden; }
+  body { touch-action: none; }
+  /* tamanho e posição do canvas são definidos em engine.js (fit), sempre em múltiplo inteiro de 320x224 */
+  canvas { position: absolute; left: 0; top: 0; image-rendering: pixelated; image-rendering: crisp-edges; background: #000; display: block; }
+  .hint { position: fixed; left: 0; bottom: 6px; width: 100%; font-size: 18px; letter-spacing: .5px; text-align: center; padding: 0 8px; }
+  .hint b { color: #9ff6ff; font-weight: normal; }
+  .pad { display: none; position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 520px; justify-content: space-between; align-items: center; padding: 6px 18px 12px; user-select: none; -webkit-user-select: none; }
+  .dpad { display: grid; grid-template-columns: repeat(3, 52px); grid-template-rows: repeat(3, 52px); gap: 2px; }
+  .pad button { font: 24px "Jersey 10", monospace; color: #cfeef6; background: #16303c; border: 2px solid #3d6a80; border-radius: 10px; touch-action: none; }
+  .pad button:active { background: #2f5878; }
+  .ab { display: flex; gap: 14px; }
+  .ab button { width: 66px; height: 66px; border-radius: 50%; }
+  @media (pointer: coarse) {
+    .pad { display: flex; }
+    .hint { display: none; }
+  }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Jogo Aethelgard"></canvas>
+<p class="hint"><b>Setas/WASD</b> mover · <b>Z/Enter</b> confirmar · <b>X/Esc</b> menu e voltar · <b>M</b> som</p>
+<div class="pad" id="pad">
+  <div class="dpad">
+    <span></span><button data-k="up">▲</button><span></span>
+    <button data-k="left">◀</button><span></span><button data-k="right">▶</button>
+    <span></span><button data-k="down">▼</button><span></span>
+  </div>
+  <div class="ab"><button data-k="no">B</button><button data-k="ok">A</button></div>
+</div>
+<script src="js/engine.js"></script>
+<script src="js/data.js"></script>
+<script src="js/assets.js"></script>
+<script src="js/inventory.js"></script>
+<script src="js/world.js"></script>
+<script src="js/battle.js"></script>
+<script src="js/story.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
