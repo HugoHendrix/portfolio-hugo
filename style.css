@@ -588,3 +588,36 @@ header[id] {
     font-size: 0.9rem;
     color: var(--soft);
 }
+
+/* ---------- Ajustes de acessibilidade e conversão (19/12/2026) ---------- */
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    background: var(--blue);
+    color: #fff;
+    transition: top 0.2s ease;
+}
+
+.skip-link:focus-visible {
+    top: 1rem;
+}
+
+.section-cta {
+    margin-top: 1.25rem;
+}
+
+#como-funciona .timeline {
+    counter-reset: etapa;
+}
+
+#como-funciona .timeline > li {
+    counter-increment: etapa;
+}
+
+#como-funciona .timeline > li h3::before {
+    content: counter(etapa) ". ";
+}
