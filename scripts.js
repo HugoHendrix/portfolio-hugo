@@ -10,13 +10,18 @@ toggle.addEventListener('click', () => setMenu(!document.body.classList.contains
 document.querySelectorAll('.nav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
-// LINK DO WHATSAPP
-const whatsappNumero = "+5517996781133";
-const mensagem = "Olá, gostaria de saber mais sobre os seus serviços.";
-const whatsappLink = `https://wa.me/${whatsappNumero}?text=${encodeURIComponent(mensagem)}`;
-
+// EVENTO DE CLIQUE NO WHATSAPP
+// O destino real ja esta no href do HTML, entao a chamada funciona sem JavaScript.
+// Este evento so registra o clique para o GTM medir a conversao.
 document.querySelectorAll('.whatsappLink').forEach(link => {
-    link.href = whatsappLink;
+    link.addEventListener('click', () => {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+            event: 'clique_whatsapp',
+            link_text: (link.getAttribute('aria-label') || link.textContent).trim(),
+            link_url: link.href
+        });
+    });
 });
 
 // ANO DO RODAPÉ

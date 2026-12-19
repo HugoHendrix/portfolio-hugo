@@ -8,9 +8,10 @@
     --chip-bg: rgba(255, 255, 255, 0.07);
     --chip-bd: rgba(255, 255, 255, 0.19);
     --blue: #2f7df4;
+    --blue-btn: #155fc4;
     --blue-soft: #8ab8ff;
     --soft: rgba(255, 255, 255, 0.72);
-    --whats: #25d366;
+    --whats: #067647;
 }
 
 *,
@@ -132,13 +133,14 @@ header[id] {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
+    min-height: 44px;
     padding: 0.7rem 1.4rem;
     font: inherit;
     font-weight: 600;
     color: #fff;
     text-decoration: none;
-    background: var(--blue);
-    border: 1px solid var(--blue);
+    background: var(--blue-btn);
+    border: 1px solid var(--blue-btn);
     border-radius: 8px;
     transition: filter 0.2s, background 0.2s;
 }
@@ -164,7 +166,8 @@ header[id] {
 }
 
 .btn-sm {
-    padding: 0.4rem 0.9rem;
+    min-height: 44px;
+    padding: 0.55rem 0.9rem;
     font-size: 0.9rem;
 }
 
@@ -220,7 +223,10 @@ header[id] {
 
 .chips li,
 .chips a {
-    padding: 0.3rem 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.45rem 0.85rem;
     font-size: 0.85rem;
     color: #fff;
     text-decoration: none;
@@ -595,9 +601,12 @@ header[id] {
     left: 1rem;
     top: -4rem;
     z-index: 100;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     padding: 0.6rem 1rem;
     border-radius: 8px;
-    background: var(--blue);
+    background: var(--blue-btn);
     color: #fff;
     transition: top 0.2s ease;
 }
